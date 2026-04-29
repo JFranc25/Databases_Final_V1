@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.AdminController">
+
+    <Label text="Admin Dashboard" style="-fx-font-size:18px;" />
+
+    <!-- USERS TABLE -->
+    <Label text="Users"/>
+
+    <TableView fx:id="userTable" prefHeight="200" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colUserId" text="ID"/>
+            <TableColumn fx:id="colUsername" text="Username"/>
+            <TableColumn fx:id="colRole" text="Role"/>
+            <TableColumn fx:id="colName" text="Name"/>
+            <TableColumn fx:id="colContact" text="Contact"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Users" onAction="#loadUsers"/>
+
+    <!-- UPDATE USER -->
+    <HBox spacing="10">
+        <TextField fx:id="updateUserId" promptText="User ID"/>
+        <TextField fx:id="updateName" promptText="New Name"/>
+        <TextField fx:id="updateContact" promptText="New Contact"/>
+        <Button text="Update User" onAction="#handleUpdateUser"/>
+    </HBox>
+
+    <!-- DELETE USER -->
+    <HBox spacing="10">
+        <TextField fx:id="deleteUserId" promptText="User ID"/>
+        <Button text="Delete User" onAction="#handleDeleteUser"/>
+    </HBox>
+
+    <!-- VEHICLES TABLE -->
+    <Label text="Vehicles"/>
+
+    <TableView fx:id="vehicleTable" prefHeight="200" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colVehId" text="ID"/>
+            <TableColumn fx:id="colVehMake" text="Make"/>
+            <TableColumn fx:id="colVehModel" text="Model"/>
+            <TableColumn fx:id="colVehType" text="Type"/>
+            <TableColumn fx:id="colVehPrice" text="Price"/>
+            <TableColumn fx:id="colVehStatus" text="Status"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Vehicles" onAction="#loadVehicles"/>
+
+    <!-- DELETE VEHICLE -->
+    <HBox spacing="10">
+        <TextField fx:id="deleteVehicleId" promptText="Vehicle ID"/>
+        <Button text="Delete Vehicle" onAction="#handleDeleteVehicle"/>
+    </HBox>
+    <Button text="Logout" onAction="#handleLogout"/>
+</VBox>

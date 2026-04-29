@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.RegisterController">
+
+    <Label text="Create Account"/>
+
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+    <TextField fx:id="nameField" promptText="Full Name"/>
+    <TextField fx:id="contactField" promptText="Contact Info"/>
+
+    <Button text="Register" onAction="#handleRegister"/>
+
+</VBox>

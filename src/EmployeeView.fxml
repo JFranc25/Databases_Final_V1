@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.EmployeeController">
+
+    <Label text="Employee Dashboard" style="-fx-font-size:18px;" />
+
+    <!-- VEHICLE TABLE -->
+    <Label text="Vehicles"/>
+
+    <TableView fx:id="vehicleTable" prefHeight="200" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colMake" text="Make"/>
+            <TableColumn fx:id="colModel" text="Model"/>
+            <TableColumn fx:id="colType" text="Type"/>
+            <TableColumn fx:id="colPrice" text="Price"/>
+            <TableColumn fx:id="colStatus" text="Status"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Vehicles" onAction="#loadVehicles"/>
+
+    <!-- ADD VEHICLE -->
+    <HBox spacing="10">
+        <TextField fx:id="typeField" promptText="Type"/>
+        <TextField fx:id="makeField" promptText="Make"/>
+        <TextField fx:id="modelField" promptText="Model"/>
+        <TextField fx:id="priceField" promptText="Price"/>
+        <Button text="Add Vehicle" onAction="#handleAddVehicle"/>
+    </HBox>
+
+    <!-- UPDATE PRICE -->
+    <HBox spacing="10">
+        <TextField fx:id="updateIdField" promptText="Vehicle ID"/>
+        <TextField fx:id="updatePriceField" promptText="New Price"/>
+        <Button text="Update Price" onAction="#handleUpdatePrice"/>
+    </HBox>
+
+    <!-- MAINTENANCE -->
+    <HBox spacing="10">
+        <TextField fx:id="maintenanceField" promptText="Vehicle ID"/>
+        <Button text="Set Maintenance" onAction="#handleMaintenance"/>
+    </HBox>
+
+    <!-- ===================== -->
+    <!-- CUSTOMER SECTION -->
+    <!-- ===================== -->
+
+    <Label text="Customers"/>
+
+    <TableView fx:id="customerTable" prefHeight="150" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colCustId" text="ID"/>
+            <TableColumn fx:id="colCustName" text="Name"/>
+            <TableColumn fx:id="colCustContact" text="Contact"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Customers" onAction="#loadCustomers"/>
+
+    <!-- CUSTOMER RESERVATIONS -->
+    <Label text="Customer Reservations"/>
+
+    <TableView fx:id="customerReservationTable" prefHeight="150" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colCustResId" text="Res ID"/>
+            <TableColumn fx:id="colCustVehicle" text="Vehicle"/>
+            <TableColumn fx:id="colCustStart" text="Start"/>
+            <TableColumn fx:id="colCustEnd" text="End"/>
+            <TableColumn fx:id="colCustStatus" text="Status"/>
+        </columns>
+    </TableView>
+    <Button text="Logout" onAction="#handleLogout"/>
+</VBox>

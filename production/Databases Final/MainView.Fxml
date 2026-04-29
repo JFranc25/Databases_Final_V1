@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.MainController">
+
+    <!-- TITLE -->
+    <Label text="Car Rental System" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    <Label fx:id="welcomeLabel"/>
+    <TextField fx:id="nameField" promptText="Full Name"/>
+    <TextField fx:id="contactField" promptText="Contact Info"/>
+    <Button text="Update Profile" onAction="#handleUpdateProfile"/>
+    <Label text="Rental History"/>
+
+    <TableView fx:id="historyTable" prefHeight="150">
+        <columns>
+            <TableColumn fx:id="colHistId" text="ID"/>
+            <TableColumn fx:id="colHistVehicle" text="Vehicle"/>
+            <TableColumn fx:id="colHistStart" text="Start"/>
+            <TableColumn fx:id="colHistEnd" text="End"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load History" onAction="#loadHistory"/>
+    <!-- VEHICLES SECTION -->
+    <Label text="Available Vehicles" />
+
+    <TableView fx:id="vehicleTable" prefHeight="200" prefWidth="600">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="colMake" text="Make" prefWidth="100"/>
+            <TableColumn fx:id="colModel" text="Model" prefWidth="100"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+            <TableColumn fx:id="colPrice" text="Price/Day" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Vehicles" onAction="#loadVehicles"/>
+
+    <!-- RESERVATION FORM -->
+    <Label text="Make Reservation" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="vehicleIdField" promptText="Vehicle ID"/>
+        <DatePicker fx:id="startDate"/>
+        <DatePicker fx:id="endDate"/>
+        <Button text="Reserve" onAction="#handleReservation"/>
+    </HBox>
+
+    <!-- RESERVATIONS TABLE -->
+    <Label text="Reservations" />
+
+    <TableView fx:id="reservationTable" prefHeight="200" prefWidth="600">
+        <columns>
+            <TableColumn fx:id="colResId" text="Reservation ID" prefWidth="120"/>
+            <TableColumn fx:id="colVehicleId" text="Vehicle ID" prefWidth="100"/>
+            <TableColumn fx:id="colStart" text="Start Date" prefWidth="120"/>
+            <TableColumn fx:id="colEnd" text="End Date" prefWidth="120"/>
+            <TableColumn fx:id="colResStatus" text="Status" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <Button text="Load Reservations" onAction="#loadReservations"/>
+
+    <!-- CANCEL SECTION -->
+    <Label text="Cancel Reservation" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="cancelField" promptText="Reservation ID"/>
+        <Button text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+    <Button text="Logout" onAction="#handleLogout"/>
+</VBox>
