@@ -226,13 +226,26 @@ public class CarRentalService {
         }
     }
 
-    public static void setMaintenance(int vehicleId) {
+    public static void setMaintenance(int vehicleId, int employeeId, String notes) {
         try {
-            PreparedStatement ps = DBConnection.connection.prepareStatement(
+            // 1. Update vehicle status
+            PreparedStatement update = DBConnection.connection.prepareStatement(
                     "UPDATE vehicles SET status='maintenance' WHERE vehicle_id=?"
             );
-            ps.setInt(1, vehicleId);
-            ps.executeUpdate();
+            update.setInt(1, vehicleId);
+            update.executeUpdate();
+
+            // 2. Insert maintenance record
+            PreparedStatement insert = DBConnection.connection.prepareStatement(
+                    "INSERT INTO maintenance (vehicle_id, employee_id, service_date, notes) VALUES (?, ?, CURRENT_DATE, ?)"
+            );
+
+            insert.setInt(1, vehicleId);
+            insert.setInt(2, employeeId);
+            insert.setString(3, notes);
+
+            insert.executeUpdate();
+
         } catch (Exception e) {
             e.printStackTrace();
         }

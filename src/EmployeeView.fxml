@@ -44,9 +44,9 @@
     <!-- MAINTENANCE -->
     <HBox spacing="10">
         <TextField fx:id="maintenanceField" promptText="Vehicle ID"/>
+        <TextField fx:id="notesField" promptText="Maintenance Notes"/>
         <Button text="Set Maintenance" onAction="#handleMaintenance"/>
     </HBox>
-
     <!-- ===================== -->
     <!-- CUSTOMER SECTION -->
     <!-- ===================== -->
